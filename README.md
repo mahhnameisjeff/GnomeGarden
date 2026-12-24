@@ -7,10 +7,9 @@ what you ask. Everything runs on your own PC. It is an example of a game that us
 
 You need Windows, Godot 4.8 .NET and the .NET 10 SDK.
 
-1. Put Sarunio and this game side by side, in the folders `Sarunio` and `GnomeGarden`. The game needs Sarunio's source code for now, because Sarunio 0.7.1 does
-   not contain the part for games yet.
-2. Build Sarunio as its README says under "Build it yourself". That includes a few files for its folder `tools`. Then run `dotnet build -c Release` in its folder once,
-   for the part that games talk to.
+1. Install [Sarunio](https://github.com/mahhnameisjeff/Sarunio/releases/latest), version 0.8.0 or later, or unpack its zip.
+2. Put the source code of Sarunio and this game side by side, in the folders `Sarunio` and `GnomeGarden`. A small part of that code, `src/Sarunio.Bridge`, is built into
+   the game. Nothing else in it has to be built. In `sarunio.cfg`, write where `Sarunio.Host.exe` is: next to `Sarunio.exe`.
 3. Start Sarunio and follow its setup. Import `gnorbert.zip` and `alwin.zip` from the folder `character` of this game (Characters > Import), and close Sarunio again.
 4. Start Godot, choose "Import" and pick `project.godot` of this game. F5 plays.
 
@@ -50,7 +49,8 @@ everything about the conversation. `gnome/Mood.cs` decides which words for a moo
 Going over to somebody else begins a new conversation in the same Sarunio, so the models stay loaded (`Talk.TurnTo`). The voice comes from where he is in the
 picture, and gets quieter with the distance (`talk/Ears.cs`).
 
-After changes in Sarunio, build it again: `dotnet build -c Release` in its folder.
+To change Sarunio too, build it yourself as its README says, and run `dotnet build -c Release` in its folder after every change. `sarunio.cfg` points to that build
+unless you change it.
 
 ## Making a game of your own
 
