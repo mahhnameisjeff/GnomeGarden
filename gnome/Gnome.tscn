@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://gnome/Gnome.cs" id="1"]
+[ext_resource type="PackedScene" path="res://gnome/gnome.glb" id="2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 0.28
+height = 1.2
+
+[node name="Gnome" type="CharacterBody3D"]
+script = ExtResource("1")
+collision_layer = 2
+
+[node name="Solid" parent="." type="CollisionShape3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="Way" parent="." type="NavigationAgent3D"]
+path_desired_distance = 0.3
+target_desired_distance = 0.3
+
+[node name="Model" parent="." instance=ExtResource("2")]
+transform = Transform3D(0, 0, 0.75, 0, 0.75, 0, -0.75, 0, 0, 0, 0, 0)

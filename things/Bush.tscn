@@ -1,0 +1,63 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Material" path="res://look/colors/leaf.tres" id="1"]
+[ext_resource type="Material" path="res://look/colors/dark_leaf.tres" id="2"]
+[ext_resource type="Material" path="res://look/colors/light_leaf.tres" id="3"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+radius = 0.7
+height = 1.4
+radial_segments = 14
+rings = 7
+is_hemisphere = false
+
+[sub_resource type="SphereMesh" id="SphereMesh_2"]
+radius = 0.5
+height = 1
+radial_segments = 14
+rings = 7
+is_hemisphere = false
+
+[sub_resource type="SphereMesh" id="SphereMesh_3"]
+radius = 0.52
+height = 1.04
+radial_segments = 14
+rings = 7
+is_hemisphere = false
+
+[sub_resource type="SphereMesh" id="SphereMesh_4"]
+radius = 0.45
+height = 0.9
+radial_segments = 14
+rings = 7
+is_hemisphere = false
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_5"]
+height = 1
+radius = 0.95
+
+[node name="Bush" type="StaticBody3D"]
+
+[node name="Leaves" parent="." type="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("SphereMesh_1")
+surface_material_override/0 = ExtResource("1")
+
+[node name="Leaves2" parent="." type="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1, 0.6, 0.4, 0.1)
+mesh = SubResource("SphereMesh_2")
+surface_material_override/0 = ExtResource("2")
+
+[node name="Leaves3" parent="." type="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1, -0.58, 0.42, 0.05)
+mesh = SubResource("SphereMesh_3")
+surface_material_override/0 = ExtResource("2")
+
+[node name="Leaves4" parent="." type="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1, 0.1, 0.35, 0.5)
+mesh = SubResource("SphereMesh_4")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Solid" parent="." type="CollisionShape3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_5")

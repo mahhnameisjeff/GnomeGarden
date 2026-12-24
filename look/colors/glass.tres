@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://look/toon.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/color = Color(1, 0.9137, 0.6275, 1)
+shader_parameter/uses_second_layout = false
+shader_parameter/sway = 0

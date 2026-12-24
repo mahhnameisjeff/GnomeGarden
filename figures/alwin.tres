@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Figure" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://gnome/Figure.cs" id="1"]
+[ext_resource type="PackedScene" path="res://gnome/gnome.glb" id="2"]
+[ext_resource type="Texture2D" path="res://figures/alwin.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+Model = ExtResource("2")
+Height = 1.47
+Width = 0.95
+Lift = 1.35
+Pictures = Dictionary[String, Texture2D]({
+"gnome": ExtResource("3")
+})
+Stride = 0.7767857
+Waddle = 0.65
+MiddleOfStep = 0.68
+SecondLayout = PackedStringArray("eye")

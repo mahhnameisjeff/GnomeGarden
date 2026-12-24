@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://people/Inhabitant.cs" id="1"]
+[ext_resource type="PackedScene" path="res://gnome/Gnome.tscn" id="2"]
+[ext_resource type="Script" path="res://gnome/Wander.cs" id="3"]
+[ext_resource type="Script" path="res://gnome/Deeds.cs" id="4"]
+
+[node name="Inhabitant" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Gnome" parent="." instance=ExtResource("2")]
+IsInView = false
+
+[node name="Wander" type="Node" parent="." node_paths=PackedStringArray("Self", "Gnome")]
+script = ExtResource("3")
+Self = NodePath("..")
+Gnome = NodePath("../Gnome")
+
+[node name="Deeds" type="Node" parent="." node_paths=PackedStringArray("Self", "Gnome", "Wander")]
+script = ExtResource("4")
+Self = NodePath("..")
+Gnome = NodePath("../Gnome")
+Wander = NodePath("../Wander")

@@ -1,0 +1,173 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://talk/Talk.cs" id="1"]
+[ext_resource type="Script" path="res://talk/SarunioLink.cs" id="2"]
+[ext_resource type="Script" path="res://talk/Bubble.cs" id="3"]
+
+[sub_resource type="StyleBoxFlat" id="Paper"]
+bg_color = Color(1, 0.99, 0.95, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16, 0.12, 0.17, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="Nothing"]
+
+[sub_resource type="StyleBoxFlat" id="Wood"]
+bg_color = Color(0.56, 0.75, 0.32, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16, 0.12, 0.17, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[node name="Talk" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="Link" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="Bubble" type="Panel" parent="."]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Paper")
+script = ExtResource("3")
+
+[node name="Text" type="Label" parent="Bubble"]
+layout_mode = 0
+theme_override_colors/font_color = Color(0.16, 0.12, 0.17, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 2
+visible_characters_behavior = 1
+
+[node name="Heard" type="Label" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 160.0
+offset_top = -140.0
+offset_right = -160.0
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.16, 0.12, 0.17, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 2
+
+[node name="Hint" type="Label" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -44.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.16, 0.12, 0.17, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="Note" type="Label" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 200.0
+offset_top = 16.0
+offset_right = -200.0
+offset_bottom = 90.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.16, 0.12, 0.17, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Line" type="LineEdit" parent="."]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -112.0
+offset_right = 320.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.16, 0.12, 0.17, 1)
+theme_override_colors/font_placeholder_color = Color(0.16, 0.12, 0.17, 0.55)
+theme_override_colors/caret_color = Color(0.16, 0.12, 0.17, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("Paper")
+theme_override_styles/focus = SubResource("Nothing")
+max_length = 600
+
+[node name="Problem" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 10
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 24.0
+offset_right = 300.0
+offset_bottom = 120.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("Paper")
+
+[node name="Lines" type="VBoxContainer" parent="Problem"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Problem/Lines"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16, 0.12, 0.17, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="Text" type="Label" parent="Problem/Lines"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16, 0.12, 0.17, 1)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="Again" type="Button" parent="Problem/Lines"]
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.16, 0.12, 0.17, 1)
+theme_override_colors/font_hover_color = Color(0.16, 0.12, 0.17, 1)
+theme_override_colors/font_pressed_color = Color(0.16, 0.12, 0.17, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Wood")
+theme_override_styles/hover = SubResource("Wood")
+theme_override_styles/pressed = SubResource("Wood")
+text = "Try again"
