@@ -59,9 +59,10 @@ After changes in Sarunio, build it again: `dotnet build -c Release` in its folde
 - `gnome/Deeds.cs` shows how a game says what somebody can do and what he sees.
 - `check/FakeSarunio.cs` is a stand-in, to try a game without loading any models.
 
-## Whose work this is
+## Licence
 
-The model of the gnome is by Trekkerac and free for any use, see `gnome/CREDITS.md`.
+The game is under the [MIT licence](LICENSE): use it, change it and build your own game from it, also one that you sell. The model of the gnome is by Trekkerac and
+free for any use, see `gnome/CREDITS.md`. Sarunio is not part of this repository and has [a licence of its own](https://github.com/mahhnameisjeff/Sarunio#licence), which does not allow selling it.
 
 ## Checking
 
